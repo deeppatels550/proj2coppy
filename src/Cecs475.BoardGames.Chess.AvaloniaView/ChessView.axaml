@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="clr-namespace:Cecs475.BoardGames.Chess.AvaloniaView"
+             mc:Ignorable="d"
+             x:Class="Cecs475.BoardGames.Chess.AvaloniaView.ChessView"
+             x:CompileBindings="False"
+             d:DesignWidth="800"
+             d:DesignHeight="450">
+
+    <UserControl.Resources>
+        <local:SquareColorConverter x:Key="SquareColorConverter"/>
+        <local:ChessPieceToImageConverter x:Key="ChessPieceToImageConverter"/>
+    </UserControl.Resources>
+
+    <ItemsControl ItemsSource="{Binding Squares}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid Rows="8" Columns="8"/>
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Border BorderBrush="Black"
+                        BorderThickness="0.5"
+                        Width="60"
+                        Height="60"
+                        PointerPressed="OnSquareClick"
+                        PointerEntered="OnSquarePointerEnter"
+                        PointerExited="OnSquarePointerLeave">
+
+                    <Border.Background>
+                        <MultiBinding Converter="{StaticResource SquareColorConverter}" x:CompileBindings="False">
+                            <Binding Path="Row"/>
+                            <Binding Path="Col"/>
+                            <Binding Path="IsSelected"/>
+                            <Binding Path="IsHovered"/>
+                        </MultiBinding>
+                    </Border.Background>
+
+                    <Image Source="{Binding Piece, Converter={StaticResource ChessPieceToImageConverter}}"
+                           Stretch="Uniform"
+                           Margin="5"/>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>
